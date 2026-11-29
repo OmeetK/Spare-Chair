@@ -16,6 +16,12 @@
   --color-ink-soft: #3d3d3d;    /* secondary text */
   --color-accent: #5b4a9e;      /* checkbox, progress dot, focus */
   --color-accent-track: #d9d4ec;
+  --color-button: #46218a;       /* all buttons */
+  --color-button-hover: #351a6b;
+  --color-button-text: #ffffff;
+  --color-accent-hover: #4a3b84;
+  --color-accent-soft: #e6e1f4;  /* tinted button fill */
+  --color-accent-soft-hover: #d6cfee;
 
   /* Type */
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -167,7 +173,8 @@ a {
   padding: 0 var(--space-3);
   border: 1.5px solid transparent;
   border-radius: var(--radius-lg);
-  background: var(--color-fill);
+  background: var(--color-button);
+  color: var(--color-button-text);
   font-size: var(--text-md);
   font-weight: 700;
   text-align: center;
@@ -177,13 +184,13 @@ a {
 }
 
 .tab-bar__item:hover {
-  background: var(--color-fill-hover);
+  background: var(--color-button-hover);
 }
 
+/* Current tab: same colour, marked with an outer ring */
 .tab-bar__item[aria-current="page"],
 .tab-bar__item.is-active {
-  background: var(--color-surface);
-  border-color: var(--color-ink);
+  box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-button);
 }
 
 /* ---------- 4. Typography ---------- */
@@ -226,10 +233,10 @@ a {
   gap: var(--space-2);
   min-height: var(--tap-target);
   padding: var(--space-2) var(--space-5);
-  border: var(--border);
+  border: 1.5px solid var(--color-button);
   border-radius: var(--radius-md);
-  background: var(--color-surface);
-  color: var(--color-ink);
+  background: var(--color-button);
+  color: var(--color-button-text);
   font-size: var(--text-md);
   font-weight: 700;
   text-decoration: none;
@@ -237,27 +244,22 @@ a {
 }
 
 .btn:hover {
-  background: var(--color-fill);
+  background: var(--color-button-hover);
+  border-color: var(--color-button-hover);
 }
 
-/* Solid black — "No, end session" */
-.btn--primary {
-  background: var(--color-ink);
-  color: var(--color-surface);
-}
-
-.btn--primary:hover {
-  background: var(--color-ink-soft);
-}
-
-/* Gray fill — "confirm" */
+/* Variants kept for markup compatibility; all buttons share one colour */
+.btn--primary,
 .btn--muted {
-  background: var(--color-fill);
-  border-color: transparent;
+  background: var(--color-button);
+  border-color: var(--color-button);
+  color: var(--color-button-text);
 }
 
+.btn--primary:hover,
 .btn--muted:hover {
-  background: var(--color-fill-hover);
+  background: var(--color-button-hover);
+  border-color: var(--color-button-hover);
 }
 
 .btn--block {
@@ -272,18 +274,24 @@ a {
   gap: var(--space-2);
   min-height: 40px;
   padding: 0 var(--space-4);
-  border: var(--border);
+  border: 1.5px solid var(--color-button);
   border-radius: var(--radius-md);
-  background: var(--color-surface);
+  background: var(--color-button);
+  color: var(--color-button-text);
   font-size: var(--text-md);
   font-weight: 700;
   text-decoration: none;
 }
 
+.btn-back:hover {
+  background: var(--color-button-hover);
+  border-color: var(--color-button-hover);
+}
+
 .btn-back::before {
   content: "";
   border: 6px solid transparent;
-  border-right: 10px solid var(--color-ink);
+  border-right: 10px solid var(--color-button-text);
   border-left: 0;
 }
 

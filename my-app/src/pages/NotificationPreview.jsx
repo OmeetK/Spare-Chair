@@ -1,0 +1,30 @@
+import { CONFIRM_WINDOW_MINUTES, LIBRARY_NAME } from "../data/libraryData";
+
+// Screen 8: Preview of the "Are you still here?" reminder
+export default function NotificationPreview({ onBack, onStay, onEnd }) {
+  return (
+    <div className="stack stack--lg">
+      <div>
+        <button type="button" className="btn-back" onClick={onBack}>
+          Home
+        </button>
+      </div>
+
+      <section className="prompt">
+        <h1 className="prompt__title">Are you still at {LIBRARY_NAME}?</h1>
+        <p className="prompt__body">
+          Confirm within {CONFIRM_WINDOW_MINUTES} minutes to keep your check-in active. If you don't
+          respond, your session ends.
+        </p>
+        <div className="prompt__actions">
+          <button type="button" className="btn btn--block" onClick={onStay}>
+            Yes, I'm still here
+          </button>
+          <button type="button" className="btn btn--block" onClick={onEnd}>
+            No, end session
+          </button>
+        </div>
+      </section>
+    </div>
+  );
+}

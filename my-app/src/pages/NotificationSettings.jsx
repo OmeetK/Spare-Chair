@@ -1,16 +1,16 @@
-import { REMINDER_INTERVALS, LIBRARY_NAME } from "../data/libraryData";
+import { REMINDER_INTERVALS } from "../data/libraryData";
 
 // Screen 7: Notification settings
 export default function NotificationSettings({ settings, onChange, onBack, onPreview }) {
   return (
-    <div className="settings">
+    <div className="settings page-narrow">
       <div>
         <button type="button" className="btn-back" onClick={onBack}>
           Home
         </button>
       </div>
 
-      <h1 className="title-section">Notification Settings</h1>
+      <h1 className="title-screen">Notification Settings</h1>
 
       <section className="settings__card">
         <label className="checkbox">
@@ -24,13 +24,13 @@ export default function NotificationSettings({ settings, onChange, onBack, onPre
         </label>
 
         <p className="settings__desc">
-          Confirm you're still at {LIBRARY_NAME} when prompted, so the occupancy count stays accurate.
+          We'll email you to confirm you're still at the library, so the occupancy count stays accurate.
         </p>
 
         <label className="stack" style={{ gap: "var(--space-1)", justifyItems: "start" }}>
           <span className="settings__label">Reminder intervals:</span>
           <select
-            className="select select--compact"
+            className="select"
             value={settings.interval}
             disabled={!settings.enabled}
             onChange={(e) => onChange({ ...settings, interval: e.target.value })}

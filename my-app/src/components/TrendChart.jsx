@@ -1,26 +1,42 @@
-// Simple bar chart drawn with divs (no chart library needed).
-// bars: [{ label, value }] where value is a percentage from 0 to 100.
-export default function TrendChart({ bars, barWidth = 3, showValues = false, title }) {
+// Bar chart built from plain divs (no chart library needed).
+// bars: [{ key, label, full, value, isNow }] where value is a percentage from 0 to 100.
+// The busiest bar is dark purple; the current hour/day/week is mid purple.
+export default function TrendChart({ bars, title }) {
+  const peakValue = Math.max(...bars.map((b) => b.value));
+  const hasNow = bars.some((b) => b.isNow);
+  const columns = { gridTemplateColumns: `repeat(${bars.length}, minmax(0, 1fr))` };
+
   return (
-    <div className="chart" role="img" aria-label={`${title}: ${bars.map((b) => `${b.label} ${b.value}%`).join(", ")}`}>
-      {bars.map((bar) => (
-        <div key={bar.label} style={columnStyle}>
-          {showValues && <span style={smallText}>{bar.value}</span>}
-          <div className="chart__bar" style={{ width: barWidth, height: `${bar.value}%` }} />
-          <span style={smallText}>{bar.label}</span>
-        </div>
-      ))}
-    </div>
+    <figure
+      className="trend-chart"
+      aria-label={`${title}: ${bars.map((b) => `${b.full} ${b.value}%`).join(", ")}`}
+    >
+      <div className="trend-chart__plot" style={columns}>
+        {bars.map((bar) => {
+          const classes = ["trend-chart__bar"];
+          if (bar.value === peakValue) classes.push("is-peak");
+          if (bar.isNow) classes.push("is-now");
+          return (
+            <div key={bar.key} className="trend-chart__col" title={`${bar.full}: ${bar.value}% full`}>
+              <div className={classes.join(" ")} style={{ height: `${bar.value}%` }}>
+                <span className="trend-chart__value">{bar.value}</span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="trend-chart__axis" style={columns} aria-hidden="true">
+        {bars.map((bar) => (
+          <span key={bar.key}>{bar.label}</span>
+        ))}
+      </div>
+
+      <figcaption className="trend-chart__legend">
+        <span><i className="swatch swatch--peak" /> Busiest</span>
+        {hasNow && <span><i className="swatch swatch--now" /> Now</span>}
+        <span className="trend-chart__unit">% of seats taken</span>
+      </figcaption>
+    </figure>
   );
 }
-
-const columnStyle = {
-  display: "flex",
-  flexDirection: "column",
-  justifyContent: "flex-end",
-  alignItems: "center",
-  gap: "var(--space-1)",
-  height: "100%",
-};
-
-const smallText = { fontSize: "var(--text-xs)", whiteSpace: "nowrap" };

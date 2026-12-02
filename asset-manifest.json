@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/Spare-Chair/static/css/main.c170e43f.css",
+    "main.js": "/Spare-Chair/static/js/main.dc488f4a.js",
+    "static/js/453.35732811.chunk.js": "/Spare-Chair/static/js/453.35732811.chunk.js",
+    "index.html": "/Spare-Chair/index.html",
+    "main.c170e43f.css.map": "/Spare-Chair/static/css/main.c170e43f.css.map",
+    "main.dc488f4a.js.map": "/Spare-Chair/static/js/main.dc488f4a.js.map",
+    "453.35732811.chunk.js.map": "/Spare-Chair/static/js/453.35732811.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.c170e43f.css",
+    "static/js/main.dc488f4a.js"
+  ]
+}
